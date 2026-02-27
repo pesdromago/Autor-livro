@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: black;
+        }
+     #capa {
+        height: 700px;
+        width: 100%;
+     }
+     #sinopsediv {
+        padding: 50px;
+       background-color: black;
+     }
+     #sinopsediv {
+        color: white;
+        font-size: 15px;
+    }
+    #titulo {
+        color: red;
+    }
+    #autordiv {
+        padding: 50px;
+        background-color: #121212;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    #autorimagem {
+        height: 400px;
+        border-radius: 50px;
+    }
+    #sobremim {
+        margin-top: 300px;
+    }
+    #divtres {
+        padding: 50px;
+        background-color: #121212;
+    }
+    #marcador {
+        color: yellow;
+    }
+    #letraportfolio {
+        font-size: 20px;
+    }
+    #marcadorvermelho {
+        color: red;
+    }
+    #contatos {
+        margin-top: 300px;
+    }
+    #email {
+        margin-top: 80px;
+    }
+    #nomeinput {
+        position: absolute;
+        border-radius: 50px;
+        margin-top: 30px;
+        border: transparent;
+        width: 200px;
+    }
+    #mensageminput {
+        position: absolute;
+        border-radius: 50px;
+        border: transparent;
+        width: 200px;
+    }
+    #botao {
+        border-color: aliceblue;
+        position: absolute;
+        border-radius: 50px;
+        border: white;
+        margin-left: 220px;
+    }
+    #textofinal {
+        margin-top: 200px;
+    }
+
+    </style>
+</head>
+<body>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+       <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <img id="capa" src="IMG_20260225_191109_243.jpg" alt="capadolivro">
+    <div id="sinopsediv">
+        <h1 id="titulo" data-aos="fade-up"> SINOPSE</h1>
+        <p data-aos="flip-left" id="sinopse">Uma menina eslava se torna <span id="marcadorvermelho">vampira</span> durante a peste negra, <span id="marcadorvermelho">perde</span> a família para a <br>
+             Igreja e foge para as Américas, vivendo séculos <span id="marcadorvermelho">isolada</span>; nos anos 1990, se passa por <br>
+             uma estudante, protege um garoto do <span id="marcadorvermelho">bullying</span> e, quando descoberta, seu <span id="marcadorvermelho">vírus</span> é usado <br>
+             para criar um clone superpoderoso, desencadeando uma onda de <span id="marcadorvermelho">violência e morte</span>.</p>
+             <h1 id="sobremim" data-aos="fade-up">Sobre o autor</h1>
+             <div id="autordiv">
+                <img data-aos="flip-right" id="autorimagem" src="IMG_20260118_104518_362.jpg" alt="">
+             </div>
+             <div id="divtres">
+                <p id="letraportfolio">
+            Gabriel, 18 anos, é <span id="marcador">escritor</span>, estudante dedicado de inglês e <span id="marcador">acadêmico de Relações</span> <br>
+            Internacionais. Natural de Santa Catarina, desenvolve sua escrita com <span id="marcador">disciplina diária</span>, <br>
+            o Livro de vampiros "Until The Last Drop" escrito integralmente em inglês. <br> <br>
+            Apaixonado por cinema e narrativas densas, encontra inspiração tanto na cultura pop <br>
+            quanto na geopolítica real, transitando entre a ficção e a análise crítica da realidade <br>
+            Seu interesse por <span id="marcador">idiomas e culturas</span> estrangeiras também influencia sua <span>produção literária</span>, <br> ampliando seu olhar para além das fronteiras nacionais.
+            </p> </div>
+
+            <h1 ID="contatos" data-aos="fade-up">Contatos 📞</h1>
+            <div id="divtres">
+                 <h1>Telefone: +55 48 8800-7449</h1>
+                 <h1 id="email">Envie-me um email anonimo!</h1>
+                 <input id="nomeinput" type="text" placeholder="Seu nome">
+                 <input id="mensageminput" type="text" placeholder="Sua mensagem">
+                 <button id="botao" onclick="mandaremail()">ENVIAR EMAIL</button>
+                 <h1 id="textofinal">Website criado e desenvolvido por: <span id="criador">PEDRO GALVÃO KNOLL</span></h1>
+            </div>
+
+    </div>
+    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+ var criador = document.getElementById("criador")
+    AOS.init()
+    var autor = document.getElementById("autorimagem")
+    index = 0
+    setInterval(() => {
+        var imagensdoautor = ["IMG_20260118_104518_362.jpg", "81db43ab-df6a-4761-9888-7ba6580a0a47.jpg"]
+      autor.src = imagensdoautor[index]
+      index++
+      if (index >= 2) {
+            index = 0
+        }
+
+    }, 5000);
+    setInterval(() => {
+        criador.style.color = "blue"
+    }, 5000);
+    setInterval(() => {
+        criador.style.color = "red"
+    }, 9000);
+    setInterval(() => {
+        criador.style.color = "yellow"
+    }, 13000);
+
+    function sincronizaremailjs() {
+       emailjs.init("sf8etR2Tpa_Nohex5")
+    }
+    sincronizaremailjs()
+
+    function mandaremail() {
+         var mensageminput = document.getElementById("mensageminput").value
+    var nomeinput = document.getElementById("nomeinput").value
+    emailjs.send("service_6e1lgr4", "template_yqanwqd", {
+        message: mensageminput,
+        name: nomeinput
+    })
+    .then(function() {
+        alert("Email enviado!")
+    })
+    .catch(function(error) {
+        alert("Erro ao enviar.")
+        console.log(error)
+    });
+}
+
+</script>
+</body>
+</html>
